@@ -1,0 +1,273 @@
+/* ============================================================
+   HCMS - Auth Pages (Login & Register)
+   ============================================================ */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  background: var(--bg);
+}
+
+/* ── Left Panel (decorative) ─────────────────────────────── */
+.auth-panel {
+  flex: 1;
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 40%, #312e81 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-panel::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(79,70,229,0.25) 0%, transparent 70%);
+  top: -100px; left: -100px;
+  pointer-events: none;
+}
+
+.auth-panel::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(124,58,237,0.2) 0%, transparent 70%);
+  bottom: -80px; right: -80px;
+  pointer-events: none;
+}
+
+.auth-panel-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 380px;
+}
+
+.auth-logo {
+  width: 72px; height: 72px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto 24px;
+  box-shadow: 0 8px 32px rgba(79,70,229,0.5);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+.auth-panel h1 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  color: white;
+  margin-bottom: 12px;
+}
+
+.auth-panel p {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* Feature list on panel */
+.auth-features {
+  margin-top: 40px;
+  text-align: left;
+}
+
+.auth-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: rgba(255,255,255,0.75);
+  font-size: 0.875rem;
+}
+
+.auth-feature-item i {
+  width: 30px; height: 30px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ── Right Panel (form) ──────────────────────────────────── */
+.auth-form-panel {
+  width: min(100%, 480px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 48px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+}
+
+.auth-header {
+  margin-bottom: 36px;
+}
+
+.auth-header h2 {
+  font-size: 1.7rem;
+  margin-bottom: 6px;
+}
+
+.auth-header p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.auth-header .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  margin-bottom: 24px;
+  transition: var(--transition);
+}
+
+.auth-header .back-link:hover { color: var(--primary-light); }
+
+/* ── Role Selector ───────────────────────────────────────── */
+.role-select-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.role-card {
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  background: rgba(255,255,255,0.02);
+}
+
+.role-card:hover {
+  border-color: var(--border-light);
+  background: rgba(79,70,229,0.06);
+}
+
+.role-card.selected {
+  border-color: var(--primary-light);
+  background: rgba(79,70,229,0.12);
+}
+
+.role-card i {
+  font-size: 1.3rem;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+  display: block;
+}
+
+.role-card.selected i { color: var(--primary-light); }
+
+.role-card span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  display: block;
+}
+
+.role-card.selected span { color: var(--primary-light); }
+
+/* ── Input with icon ─────────────────────────────────────── */
+.input-group {
+  position: relative;
+}
+
+.input-group .input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.input-group .form-control {
+  padding-left: 40px;
+}
+
+.input-group .input-icon-right {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.input-group .input-icon-right:hover { color: var(--text-muted); }
+
+.auth-form .btn-primary {
+  width: 100%;
+  padding: 12px;
+  font-size: 0.95rem;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 0.875rem;
+  color: var(--text-dim);
+}
+
+.auth-footer a {
+  color: var(--primary-light);
+  font-weight: 600;
+}
+
+/* ── Divider ─────────────────────────────────────────────── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Responsive auth ─────────────────────────────────────── */
+@media (max-width: 900px) {
+  .auth-panel { display: none; }
+  .auth-form-panel {
+    width: 100%;
+    padding: 40px 24px;
+    max-width: 480px;
+    margin: auto;
+    border: none;
+  }
+  .auth-page { justify-content: center; }
+  .role-select-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .auth-form-panel { padding: 32px 20px; }
+  .role-select-grid { grid-template-columns: repeat(3, 1fr); }
+}
